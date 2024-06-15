@@ -121,6 +121,10 @@ Mine is:
 ```
   ros2 launch robot show.robot.launch.py world:=/home/magnum/simuate_ws/src/robot/worlds/new.world
 ```
+Outside 3D vision world
+``ros2 launch robot show.robot.launch.py world:=/home/robothrone/new_robogpt/ros2slam_ws/src/Ros-2-simulated-robot./worlds/outside_world.world 
+```
+
 ![Screenshot from 2023-03-08 23-10-51](https://user-images.githubusercontent.com/97457075/223862718-2ca56db5-4b6a-4a9e-a5b2-625d82918a81.png)
 
 # SLAM 
