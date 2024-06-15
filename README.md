@@ -124,7 +124,7 @@ Mine is:
 Outside 3D vision world
 
 
-``
+```
   ros2 launch robot show.robot.launch.py world:=/home/robothrone/new_robogpt/ros2slam_ws/src/Ros-2-simulated-robot./worlds/outside_world.world 
 ```
 
