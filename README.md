@@ -121,7 +121,7 @@ Mine is:
 ```
   ros2 launch robot show.robot.launch.py world:=/home/magnum/simuate_ws/src/robot/worlds/new.world
 ```
-Outside 3D vision world
+Outdoor 3D vision world
 
 
 ```
