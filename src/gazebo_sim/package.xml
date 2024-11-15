@@ -2,9 +2,9 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>gazebo_sim</name>
-  <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="ogunsdavis53@gmail.com">robothrone</maintainer>
+  <version>0.0.1</version>
+  <description>New gazebo simulator</description>
+  <maintainer email="Davisogunsina@gmail.com">Davies Iyanuoluwa Ogunsina</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
