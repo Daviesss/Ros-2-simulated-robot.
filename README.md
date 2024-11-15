@@ -1,9 +1,4 @@
-<<<<<<< HEAD
 # Ros-2-simulated-robot.
-=======
-
- # Ros-2-simulated-robot.
->>>>>>> 5a7ae3f4bd809c566fa8b26d947c1037f0afc575
 A ros 2 simulated robot(ROS 2)
 
 Fisrt step in building the differential-drive robot:
