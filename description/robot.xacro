@@ -40,7 +40,7 @@
         <visual>
             <origin xyz="0.15 0 0.075"/>
             <geometry>
-                <box size="0.3 0.3 0.15"/>
+                <box size="0.6 0.6 0.15"/>  <!--was 0.3 0.3 0.15-->
             </geometry>
             <material name="blue"/>
         </visual>
