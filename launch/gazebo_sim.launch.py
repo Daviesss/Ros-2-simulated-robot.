@@ -70,5 +70,5 @@ def generate_launch_description():
         gazebo,
         world_arg,
         spawn_entity,
-        #set_contoller_manager_use_sim_time,
+        #set_contoller_manager_use_sim_time ,
     ])
