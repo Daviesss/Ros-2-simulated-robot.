@@ -164,7 +164,7 @@ If you are using ros 2 humble distro , just replace <ros2_distro> with humble . 
 ```
   sudo apt install ros-humble-ros-gz
 ```
-# TODO:
+## TODO Task:
 To get the laser scan topic work using the new gazebo_sim.launch.py file ,to change some tags in the lidar_sensor.xacro file.
 
 
