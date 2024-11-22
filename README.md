@@ -1,5 +1,5 @@
 # Ros-2-simulated-robot.
-Fisrt step in building the differential-drive robot:
+First step in building the differential-drive robot:
 
 In the src directory of your workspace , make a folder called "robot" and clone the repo in it.
 
