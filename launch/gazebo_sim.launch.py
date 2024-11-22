@@ -52,11 +52,13 @@ def generate_launch_description():
 
     # Run the spawner node from the gazebo_ros package. The entity name doesn't really matter if you only have a single robot.
     spawn_entity = Node(package='ros_gz_sim', executable='create', # changed package name from "gazebo_ros" to "ros_gz_sim"
-                        arguments=['-topic', 'robot_description',
+                        arguments=['-topic', 'robot_description',  # loading the robot_description package
                                    '-name', 'my_bot',
                                    '-z','0.1'],    
                         output='screen')
     
+    
+    # This enables simulation time for the controller manager node.
     # set_contoller_manager_use_sim_time = ExecuteProcess(
     #     cmd=['ros2', 'param', 'set', '/controller_manager', 'use_sim_time', 'true'],
     #     output='screen')
