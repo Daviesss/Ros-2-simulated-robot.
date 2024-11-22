@@ -10,6 +10,8 @@ from launch_ros.actions import Node
 # from launch.actions import ExecuteProcess
 
 
+
+# main implementation functio
 def generate_launch_description():
 
 
@@ -21,7 +23,7 @@ def generate_launch_description():
     show = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
                     get_package_share_directory(package_name),'launch','robot.launch.py'
-                )]), launch_arguments={'use_sim_time': 'true'}.items()
+                )]), launch_arguments={'use_sim_time': 'true'}.items()  # change the sim time to false , when working on Real robot integration
     )
 
     
