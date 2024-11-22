@@ -27,7 +27,7 @@ def generate_launch_description():
     )
 
     
-    # Adding default world 
+    # Adding default world (path to the world you want to spawn the robot into)
     default_world = os.path.join(
         get_package_share_directory(package_name),
         'worlds',
