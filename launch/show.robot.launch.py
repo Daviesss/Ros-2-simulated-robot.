@@ -8,7 +8,7 @@ from launch.actions import IncludeLaunchDescription,DeclareLaunchArgument
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 from launch_ros.actions import Node
-# from launch.actions import ExecuteProcess
+# from launch.actions import ExecuteProcess 
 
 
 def generate_launch_description():
@@ -32,11 +32,26 @@ def generate_launch_description():
              )
 
     # Run the spawner node from the gazebo_ros package. The entity name doesn't really matter if you only have a single robot.
-    spawn_entity = Node(package='gazebo_ros', executable='spawn_entity.py',
+    spawn_entity = Node(package='gazebo_ros', executable='spawn_entity.py',name='spawn_entity',
                         arguments=['-topic', 'robot_description',
-                                   '-entity', 'my_bot'],
+                                   '-entity', 'my_bot'],    
                         output='screen')
     
+    
+    ##########################################################
+    # Added this for spawning robot in  gazebo(ros 2 humble)
+    # diff_drive_spawner = Node(
+    #     package="controller_manager",
+    #     executable="spawner",
+    #     arguments=["diff_cont"],
+    # )
+
+    # joint_broad_spawner = Node(
+    #     package="controller_manager",
+    #     executable="spawner",
+    #     arguments=["joint_broad"],
+    # )
+    ##########################################################
     # set_contoller_manager_use_sim_time = ExecuteProcess(
     #     cmd=['ros2', 'param', 'set', '/controller_manager', 'use_sim_time', 'true'],
     #     output='screen')
@@ -54,5 +69,7 @@ def generate_launch_description():
         show,
         gazebo,
         spawn_entity,
+        # diff_drive_spawner,
+        # joint_broad_spawner
         #set_contoller_manager_use_sim_time,
     ])
