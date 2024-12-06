@@ -29,7 +29,7 @@ Launch the Node:
   ros2 launch <name_of_package> robot.launch.py
 ```
 
-The joint state publisher node must be launched/be active when launching the robot in rviz2.
+The joint state publisher node must be launched/be active when launching the robot in rviz2..
 ```
   ros2 run joint_state_publisher_gui joint_state_publisher_gui
 ```
