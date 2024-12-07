@@ -4,7 +4,7 @@
   <name>robot</name>
   <version>0.0.1</version>
   <description>A Ros 2 simulated robot package , including slam and navigation2</description>
-  <maintainer email="ogunsdavis53@gmail.com">Davies Iyanuoluwa Ogunsina</maintainer>
+  <maintainer email="Davisogunsina@gmail.com">Davies Iyanuoluwa Ogunsina</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
