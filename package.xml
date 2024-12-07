@@ -2,10 +2,10 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>robot</name>
-  <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="ogunsdavis53@gmail.com">magnum</maintainer>
-  <license>TODO: License declaration</license>
+  <version>0.0.1</version>
+  <description>A Ros 2 simulated robot package , including slam and navigation2</description>
+  <maintainer email="ogunsdavis53@gmail.com">Davies Iyanuoluwa Ogunsina</maintainer>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
