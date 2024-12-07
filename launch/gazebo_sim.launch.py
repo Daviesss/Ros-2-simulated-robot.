@@ -1,4 +1,4 @@
-# New gazebo sim launch file for the ros 2 simulated robot
+# New gazebo sim launch file for ros 2 simulated robot
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
