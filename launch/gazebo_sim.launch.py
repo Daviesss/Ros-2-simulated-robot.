@@ -47,7 +47,7 @@ def generate_launch_description():
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
                     get_package_share_directory('ros_gz_sim'), 'launch', 'gazebo.launch.py')]), # changed package name from "gazebo_ros" to "ros_gz_sim"
-                    launch_arguments= {'gz_args' : ['-r -v4 ', world], 'on_exit_shutdown': 'true'}.items() # add path_to_the_world_file
+                    launch_arguments= {'gz_args' : ['-r -s -v4 ', world], 'on_exit_shutdown': 'true'}.items() # add path_to_the_world_file
              )
 
     # Run the spawner node from the gazebo_ros package. The entity name doesn't really matter if you only have a single robot.
