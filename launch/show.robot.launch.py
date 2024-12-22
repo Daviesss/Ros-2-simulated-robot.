@@ -38,6 +38,15 @@ def generate_launch_description():
                         output='screen')
     
     
+    # Added joint_state_publisher node
+    joint_state_publisher = Node(
+        package='joint_state_publisher',
+        executable='joint_state_publisher',
+        name='joint_state_publisher',
+        output='screen'
+    )
+
+    
     ##########################################################
     # Added this for spawning robot in  gazebo(ros 2 humble)
     # diff_drive_spawner = Node(
@@ -65,10 +74,12 @@ def generate_launch_description():
         DeclareLaunchArgument(
          'use_sim_time',
         default_value='false',
-        description='Use sim time if true'), 
+        description='Use sim time if true'
+        ), 
         show,
         gazebo,
         spawn_entity,
+        joint_state_publisher,
         # diff_drive_spawner,
         # joint_broad_spawner
         #set_contoller_manager_use_sim_time,
