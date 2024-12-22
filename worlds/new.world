@@ -5496,17 +5496,6 @@
             </ode>
           </physics>
         </joint>
-        <plugin name='husky_diff_controller' filename='libhusky_gazebo_plugins.so'>
-          <alwaysOn>1</alwaysOn>
-          <updateRate>100.0</updateRate>
-          <backLeftJoint>back_left_joint</backLeftJoint>
-          <backRightJoint>back_right_joint</backRightJoint>
-          <frontLeftJoint>front_left_joint</frontLeftJoint>
-          <frontRightJoint>front_right_joint</frontRightJoint>
-          <wheelSeparation>0.5709</wheelSeparation>
-          <wheelDiameter>0.3555</wheelDiameter>
-          <torque>35</torque>
-        </plugin>
       </model>
       <model name='husky_0'>
         <pose>0.19787 -11.6969 0.433333 0 -0 0</pose>
@@ -5946,17 +5935,6 @@
             </ode>
           </physics>
         </joint>
-        <plugin name='husky_diff_controller' filename='libhusky_gazebo_plugins.so'>
-          <alwaysOn>1</alwaysOn>
-          <updateRate>100.0</updateRate>
-          <backLeftJoint>back_left_joint</backLeftJoint>
-          <backRightJoint>back_right_joint</backRightJoint>
-          <frontLeftJoint>front_left_joint</frontLeftJoint>
-          <frontRightJoint>front_right_joint</frontRightJoint>
-          <wheelSeparation>0.5709</wheelSeparation>
-          <wheelDiameter>0.3555</wheelDiameter>
-          <torque>35</torque>
-        </plugin>
       </model>
       <model name='husky_1'>
         <pose>0.225191 10.6884 0.433333 0 -0 0</pose>
@@ -6396,17 +6374,6 @@
             </ode>
           </physics>
         </joint>
-        <plugin name='husky_diff_controller' filename='libhusky_gazebo_plugins.so'>
-          <alwaysOn>1</alwaysOn>
-          <updateRate>100.0</updateRate>
-          <backLeftJoint>back_left_joint</backLeftJoint>
-          <backRightJoint>back_right_joint</backRightJoint>
-          <frontLeftJoint>front_left_joint</frontLeftJoint>
-          <frontRightJoint>front_right_joint</frontRightJoint>
-          <wheelSeparation>0.5709</wheelSeparation>
-          <wheelDiameter>0.3555</wheelDiameter>
-          <torque>35</torque>
-        </plugin>
       </model>
       <model name='husky_2'>
         <pose>1.51192 3.65934 0.433333 0 -0 0</pose>
@@ -6846,17 +6813,6 @@
             </ode>
           </physics>
         </joint>
-        <plugin name='husky_diff_controller' filename='libhusky_gazebo_plugins.so'>
-          <alwaysOn>1</alwaysOn>
-          <updateRate>100.0</updateRate>
-          <backLeftJoint>back_left_joint</backLeftJoint>
-          <backRightJoint>back_right_joint</backRightJoint>
-          <frontLeftJoint>front_left_joint</frontLeftJoint>
-          <frontRightJoint>front_right_joint</frontRightJoint>
-          <wheelSeparation>0.5709</wheelSeparation>
-          <wheelDiameter>0.3555</wheelDiameter>
-          <torque>35</torque>
-        </plugin>
       </model>
       <model name='mars_rover'>
         <static>1</static>
