@@ -45,6 +45,15 @@ def generate_launch_description():
         name='joint_state_publisher',
         output='screen'
     )
+    
+    # Add the static transform publisher node (from chassis to laser_frame)
+    # static_transform_publisher = Node(
+    #     package='tf2_ros',
+    #     executable='static_transform_publisher',
+    #     name='static_transform_publisher',
+    #     arguments=['0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '1.0', 'chassis', 'laser_frame'],
+    #     output='screen'
+    # )
 
     
     ##########################################################
@@ -80,6 +89,7 @@ def generate_launch_description():
         gazebo,
         spawn_entity,
         joint_state_publisher,
+        # static_transform_publisher,
         # diff_drive_spawner,
         # joint_broad_spawner
         #set_contoller_manager_use_sim_time,
