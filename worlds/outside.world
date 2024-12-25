@@ -1379,6 +1379,7 @@
             <acceleration>0 0 0 0 -0 0</acceleration>
             <wrench>0 0 0 0 -0 0</wrench>
           </link>
+          
         </model>
         <model name='person_walking'>
           <pose>7.07186 1.85837 0 0 0 -1.01517</pose>
