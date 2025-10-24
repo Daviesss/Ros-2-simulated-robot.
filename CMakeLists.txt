@@ -20,6 +20,8 @@ find_package(ament_cmake REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
+find_package(ros_gz_bridge REQUIRED)
+find_package(ros_gz_sim REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -32,7 +34,7 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-install(DIRECTORY launch description params maps
+install(DIRECTORY launch description params maps worlds
  DESTINATION share/${PROJECT_NAME}
 )
 
