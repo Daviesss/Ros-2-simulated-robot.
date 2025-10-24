@@ -2,7 +2,7 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
    <!-- Two Differential-drive plugin  -->
     <gazebo>
-        <plugin name="diff_drive_robot_plugin" filename="libgazebo_ros_diff_drive.so">
+        <plugin name="gz::sim::systems::DiffDrive" filename="gz-sim-diff-drive-system">
 
             <!-- Wheel Information -->
             <left_joint>left_wheel_joint</left_joint>
