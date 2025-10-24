@@ -1,78 +1,91 @@
-# New gazebo sim launch file for ros 2 simulated robot
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription,DeclareLaunchArgument
+from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-
 from launch_ros.actions import Node
-# from launch.actions import ExecuteProcess
 
-
-
-# main implementation functio
 def generate_launch_description():
-
-
-    # Include the robot_state_publisher launch file, provided by our own package. Force sim time to be enabled
-    # !!! MAKE SURE YOU SET THE PACKAGE NAME CORRECTLY !!!
-
-    package_name='robot' # Variable name that saves the package name called robot.
-
-    show = IncludeLaunchDescription(
-                PythonLaunchDescriptionSource([os.path.join(
-                    get_package_share_directory(package_name),'launch','robot.launch.py'
-                )]), launch_arguments={'use_sim_time': 'true'}.items()  # change the sim time to false , when working on Real robot integration
+    package_name = 'robot'
+    # pkg_share = get_package_share_directory(package_name)
+    # use_sim_time = LaunchConfiguration('use_sim_time', default='true')
+    # Robot state publisher
+    robot_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource([
+            os.path.join(get_package_share_directory(package_name), 'launch', 'robot.launch.py') # directory to robot.launch.py(robot state publisher)
+        ]),
+        launch_arguments={'use_sim_time': 'true'}.items()
     )
-
     
-    # Adding default world (path to the world you want to spawn the robot into)
+    # urdf_path = os.path.join(pkg_share, 'description', 'robot.urdf.xacro')
+    
+     # Robot State Publisher node
+    # robot_state_publisher = Node(
+    #     package='robot_state_publisher',
+    #     executable='robot_state_publisher',
+    #     name='robot_state_publisher',
+    #     output='screen',
+    #     parameters=[{'use_sim_time': use_sim_time}],
+    #     arguments=[urdf_path]
+    # )
+
+    # Joint State Publisher (optional if you have moving joints)
+    # joint_state_publisher = Node(
+    #     package='joint_state_publisher',
+    #     executable='joint_state_publisher',
+    #     name='joint_state_publisher',
+    #     output='screen',
+    #     parameters=[{'use_sim_time': use_sim_time}]
+    # )
+    
+    
     default_world = os.path.join(
         get_package_share_directory(package_name),
         'worlds',
-        'new.world'  # Add the world here
-    )
+        'empty.world'
+        )    
     
     world = LaunchConfiguration('world')
     
+
+    # World file argument
     world_arg = DeclareLaunchArgument(
         'world',
         default_value=default_world,
-        description='world to world'
+        description='Path to the Gazebo world file'
     )
-    
-    
-    # Include the Gazebo launch file, provided by the ros_gz_sim package
+
+    # Gazebo sim launch
     gazebo = IncludeLaunchDescription(
-                PythonLaunchDescriptionSource([os.path.join(
-                    get_package_share_directory('ros_gz_sim'), 'launch', 'gazebo.launch.py')]), # changed package name from "gazebo_ros" to "ros_gz_sim"
-                    launch_arguments= {'gz_args' : ['-r -s -v4 ', world], 'on_exit_shutdown': 'true'}.items() # add path_to_the_world_file
-             )
+        PythonLaunchDescriptionSource([
+            os.path.join(get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')
+        ]),
+        launch_arguments={'gz_args': ['-r -v4 ', world], 'on_exit_shutdown': 'true'}.items()
+    )
 
-    # Run the spawner node from the gazebo_ros package. The entity name doesn't really matter if you only have a single robot.
-    spawn_entity = Node(package='ros_gz_sim', executable='create', # changed package name from "gazebo_ros" to "ros_gz_sim"
-                        arguments=['-topic', 'robot_description',  # loading the robot_description package
-                                   '-name', 'my_bot',
-                                   '-z','0.1'],    
-                        output='screen')
-    
-    
-    # This enables simulation time for the controller manager node.
-    # set_contoller_manager_use_sim_time = ExecuteProcess(
-    #     cmd=['ros2', 'param', 'set', '/controller_manager', 'use_sim_time', 'true'],
-    #     output='screen')
+    # Spawn entity
+    spawn_entity = Node(
+        package='ros_gz_sim',
+        executable='create',
+        arguments=[
+            '-topic', 'robot_description',
+            '-name', 'my_bot',
+            '-z', '0.1'
+        ],
+        output='screen'
+    )
 
-
-    # Launch them all!
-    return LaunchDescription([ 
-        DeclareLaunchArgument(
-         'use_sim_time',
-        default_value='false',
-        description='Use sim time if true'), 
-        show,
-        gazebo,
+    return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true'),
         world_arg,
+        # robot_state_publisher,
+        # joint_state_publisher,
+        robot_launch,
+        gazebo,
         spawn_entity,
-        #set_contoller_manager_use_sim_time ,
     ])
+
+
+
+
