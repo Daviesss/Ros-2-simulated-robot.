@@ -46,7 +46,7 @@
         <sensor name="lidar_sensor" type="gpu_lidar">
             <pose> 0 0 0 0 0 0 </pose>
             <visualize>true</visualize>
-            <update_rate>10</update_rate> <!--40-->
+            <update_rate>40</update_rate> <!--40-->
             <lidar>
                 <scan>
                     <horizontal>
