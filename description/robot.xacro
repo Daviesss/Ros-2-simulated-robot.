@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" >
+<robot name="my_bot"  xmlns:xacro="http://www.ros.org/wiki/xacro" >
 
     <xacro:include filename="inertial.xacro"/>
 
@@ -149,8 +149,27 @@
       <mu1 value="0.100"/>
       <mu2 value="0.100"/>
     </gazebo>
-        
-  
 
+    <!-- ==================== ROS2 CONTROL SECTION ==================== -->
+    <ros2_control name="RobotHardware" type="gazebo_ros2_control/DefaultRobotHWSim">
+        <joint name="left_wheel_joint">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="right_wheel_joint">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        
+    </ros2_control>
+  
+    <!-- <gazebo> -->
+        <!-- <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control.so"> -->
+          <!-- <parameters>$(find robot)/config/my_controllers.yaml</parameters> -->
+          <!-- <parameters> </parameters> -->
+        <!-- </plugin> -->
+    <!-- </gazebo> -->
     
 </robot>
