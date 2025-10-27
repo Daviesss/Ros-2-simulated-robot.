@@ -62,9 +62,11 @@ def generate_launch_description():
             'namespace', default_value='',
             description='Top-level namespace'),
 
+
+        # load the map yaml file to be used by the map server node
         DeclareLaunchArgument(
             'map',
-            default_value=os.path.join(bringup_dir, 'maps', 'offline.yaml'),
+            default_value=os.path.join(bringup_dir, 'maps', 'test.yaml'),
             description='Full path to map yaml file to load'),
 
         DeclareLaunchArgument(
@@ -74,10 +76,11 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'autostart', default_value='true',
             description='Automatically startup the nav2 stack'),
-
+        
+        # load the localization parameters file
         DeclareLaunchArgument(
             'params_file',
-            default_value=os.path.join(bringup_dir, 'params', 'nav2.yaml'),
+            default_value=os.path.join(bringup_dir, 'params', 'localization.yaml'),
             description='Full path to the ROS2 parameters file to use'),
 
         Node(
