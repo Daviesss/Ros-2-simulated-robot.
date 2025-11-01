@@ -1,5 +1,4 @@
 # ROS 2 simulated robot (humble version)
-## SLAM SIMULATED ROBOT
 This project showcases a simulated mobile robot that performs Simultaneous Localization and Mapping (SLAM) in a virtual environment.
 It demonstrates how a robot can map unknown spaces and localize itself in real time using onboard sensors and the Nav2 (Navigation2) stack.
 The main goal of this project is to provide a complete, ready-to-run simulation setup for students, researchers, and developers who want to learn or test SLAM algorithms without needing real hardware.You can easily test your algorithms on the robot.
