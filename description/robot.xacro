@@ -150,6 +150,8 @@
       <mu2 value="0.100"/>
     </gazebo>
 
+
+   
     <!-- ==================== ROS2 CONTROL SECTION ==================== -->
     <ros2_control name="RobotHardware" type="gazebo_ros2_control/DefaultRobotHWSim">
         <joint name="left_wheel_joint">
