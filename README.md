@@ -40,6 +40,8 @@ The main goal of this project is to provide a complete, ready-to-run simulation 
     ros2 launch robot localization.launch.py map:=/home/ubuntu/ros2_ws/src/Ros-2-simulated-robot./maps/building.yaml 
 # Run the Nav2 stack node 
     ros2 launch robot navtest.launch.py
+# Launching all nodes with a single launch file
+    ros2 launch robot nav2_bringup.launch.py 
 # Note:
 Make sure you set your 2D pose Estimate to localize your robot , then when that is done you give a goal to your robot with the 2D Goal Pose. You should see the robot navigate to the end goal , like the video below.
 
