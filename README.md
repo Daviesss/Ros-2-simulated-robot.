@@ -42,3 +42,5 @@ The main goal of this project is to provide a complete, ready-to-run simulation 
     ros2 launch robot navtest.launch.py
 # Note:
 Make sure you set your 2D pose Estimate to localize your robot , then when that is done you give a goal to your robot with the 2D Goal Pose. You should see the robot navigate to the end goal , like the video below.
+
+![Robot Navigation Preview](images/Screenshot%202025-11-01%20at%2008.32.36.png)
