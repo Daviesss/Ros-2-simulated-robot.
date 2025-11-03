@@ -34,7 +34,7 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-install(DIRECTORY launch description params maps worlds
+install(DIRECTORY launch description params maps worlds config  rviz_config
  DESTINATION share/${PROJECT_NAME}
 )
 
