@@ -1,7 +1,108 @@
 # ROS 2 simulated robot (humble version)
-This project showcases a simulated mobile robot that performs Simultaneous Localization and Mapping (SLAM) in a virtual environment.
-It demonstrates how a robot can map unknown spaces and localize itself in real time using onboard sensors and the Nav2 (Navigation2) stack.
-The main goal of this project is to provide a complete, ready-to-run simulation setup for students, researchers, and developers who want to learn or test SLAM algorithms without needing real hardware. You can easily test your algorithms on the robot.
+ A fully simulated autonomous mobile robot built with ROS 2 Humble, Gazebo Sim, Nav2, and SLAM Toolbox.
+This project demonstrates real-time localization, mapping, and autonomous navigation inside a simulated environment using modern ROS 2 robotics tooling. It was developed as part of ongoing autonomous robotics research and is currently being extended for the RideScan Integration Hackathon.
+
+ The system is built entirely in simulation using Gazebo Sim and ROS 2 Humble, making it ideal for:
+- Robotics research
+- Autonomous navigation research
+- Navigation2 experimentation
+- Localization testing
+- RideScan integration testing
+The project focuses heavily on modularity, reproducibility, and reliability principles that are critical in modern autonomous robotics systems. Uses slam_toolbox to perform Simultaneous Localization and Mapping in unknown environments.
+
+Capabilities include:
+- Online mapping
+- Pose estimation
+- Occupancy grid generation
+- Map saving and reuse
+
+Autonomous Navigation (Nav2)
+Integrated with the Navigation2 stack for:
+- Path planning
+- Obstacle avoidance
+- Recovery behaviors
+- Goal execution
+The robot can autonomously move from its current location to a target goal using the RViz2 “2D Goal Pose” tool.
+
+Gazebo Simulation Environment
+Fully simulated using Gazebo Sim with realistic robot physics and sensors.
+Simulated Sensors
+- LiDAR
+- IMU
+- Odometry
+- Camera frames
+This allows safe experimentation without requiring physical hardware.
+
+# System Architecture
+    Gazebo Sim
+        │
+        ▼
+    Robot Sensors (LiDAR, IMU, Odometry)
+        │
+        ▼
+    SLAM Toolbox / Localization
+        │
+        ▼
+    Map + Robot Pose
+        │
+        ▼
+    Navigation2 Stack (Nav2)
+        │
+        ▼
+    Path Planning + Obstacle Avoidance
+        │
+        ▼
+    Autonomous Navigation
+        │
+        ▼
+    RideScan API integration
+
+
+# Phase 2 Demonstration
+The Phase 2 objective focused on autonomous navigation reliability inside simulation.
+Demonstrated Capabilities
+- Robot spawned successfully in Gazebo Sim
+- Successful localization using a saved map
+- Nav2 stack initialization
+- Goal-based autonomous navigation
+- Real-time obstacle-aware path planning
+- Stable TF tree and sensor integration
+- End-to-end ROS 2 launch workflow
+
+The robot was able to:
+- Localize itself within the environment
+- Receive a target navigation goal
+- Plan a valid path
+- Navigate autonomously to the destination
+
+# Why Gazebo Simulation? 
+Simulation was intentionally chosen because it enables:
+- Rapid iteration
+- Safe robotics testing
+- Reproducible experiments
+- Autonomous system debugging
+- Hardware-independent development
+This mirrors real-world robotics development workflows where simulation-first validation is essential before deployment to physical robots.
+
+# Lessons Learned (Phase 2)
+Some important engineering lessons learned during development:
+- TF tree consistency is critical for localization stability
+- Sensor frame alignment directly affects navigation accuracy
+- Nav2 lifecycle management requires careful orchestration
+- Launch modularity simplifies debugging significantly
+- Simulation-first testing accelerates robotics development
+
+# Phase 3 (RideScan Integration Direction)
+The next phase of the project will focus on reliability-aware autonomous navigation and RideScan integration concepts.
+Planned areas include:
+- Localization uncertainty monitoring
+- Navigation health metrics
+- Failure-state detection
+- Robot reliability analytics
+- Runtime diagnostics
+- Autonomous recovery evaluation
+This phase aims to align the project more closely with RideScan’s mission of improving autonomous robot reliability and operational visibility.
+
 
 # 🦾 Key Features
 
@@ -17,6 +118,8 @@ The main goal of this project is to provide a complete, ready-to-run simulation 
 
 ⚙️ ROS 2 Launch System — Modular launch files for simulation, mapping, and navigation modes.
 
+
+
 # How to run the project
     mkdir -p ~/ros2_ws
     cd ros2_ws
@@ -29,7 +132,6 @@ The main goal of this project is to provide a complete, ready-to-run simulation 
     colcon build --packages-select robot 
     source install/setup.bash
 
-
 # Spawn the robot into gazebosim world
     cd ros2_ws
     source install/setup.bash
@@ -40,10 +142,25 @@ The main goal of this project is to provide a complete, ready-to-run simulation 
     ros2 launch robot localization.launch.py map:=/home/ubuntu/ros2_ws/src/Ros-2-simulated-robot./maps/building.yaml 
 # Run the Nav2 stack node 
     ros2 launch robot navtest.launch.py
-# Launching all nodes with a single launch file
+# Launching all nodes with a single launch file (includes brick world, localization and Navigation2)
     ros2 launch robot nav2_bringup.launch.py 
+Includes:
+- Gazebo world
+- Robot spawn
+- Localization
+- Navigation2 stack
 # Note:
 Make sure you set your 2D pose Estimate to localize your robot , then when that is done you give a goal to your robot with the 2D Goal Pose. You should see the robot navigate to the end goal , like the video below.
 
+# Navigation Instructions
+1. Open RViz2
+2. Use the 2D Pose Estimate tool to localize the robot
+3. Use the 2D Goal Pose tool to send a navigation goal
+4. Observe autonomous path planning and navigation
+The robot should autonomously navigate toward the target while avoiding obstacles.
+
+# Demo Preview
 ![Robot Navigation Preview](images/Screenshot%202025-11-01%20at%2008.32.36.png)
 [Watch the SLAM Demo](videos/Navigation_illustration.mp4)
+
+# Navigation Demonstration Video
