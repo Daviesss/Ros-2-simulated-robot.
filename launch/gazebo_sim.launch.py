@@ -88,7 +88,8 @@ def generate_launch_description():
     ros_gz_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
-        arguments=['--ros-args', '-p', f'config_file:={bridge_params}']
+        arguments=['--ros-args', '-p', f'config_file:={bridge_params}'],
+        # parameters=[{'use_sim_time': True}]   # newly added 
     )
 
     ros_gz_image_bridge = Node(
