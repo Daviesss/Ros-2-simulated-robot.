@@ -24,7 +24,6 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-TURTLEBOT3_MODEL = os.environ['TURTLEBOT3_MODEL']
 
 
 def generate_launch_description():
@@ -34,9 +33,9 @@ def generate_launch_description():
         default=os.path.join(
             get_package_share_directory('robot'),
             'maps',
-            'offline.yaml'))
+            'building.yaml'))
 
-    param_file_name = 'nav2.yaml'
+    param_file_name = 'nav2.yaml' # nav2 param file name
     param_dir = LaunchConfiguration(
         'params_file',
         default=os.path.join(
@@ -47,9 +46,9 @@ def generate_launch_description():
     nav2_launch_file_dir = os.path.join(get_package_share_directory('nav2_bringup'), 'launch')
 
     rviz_config_dir = os.path.join(
-        get_package_share_directory('nav2_bringup'),
-        'rviz',
-        'nav2_default_view.rviz')
+        get_package_share_directory('robot'), # bringup rviz file path. # nav2_bringup
+        'rviz_config', # rviz
+        'nav2_buildingview.rviz') # nav2_default_view.rviz
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -64,7 +63,7 @@ def generate_launch_description():
 
         DeclareLaunchArgument(
             'use_sim_time',
-            default_value='false',
+            default_value='true',
             description='Use simulation (Gazebo) clock if true'),
 
         IncludeLaunchDescription(
