@@ -12,7 +12,7 @@ def generate_launch_description():
     pkg_robot = get_package_share_directory('robot')
     
     # Path to your map file
-    map_file = os.path.join(pkg_robot, 'maps', 'building.yaml')
+    map_file = os.path.join(pkg_robot, 'maps', 'brick.yaml')
     
     # Path to your RViz configuration file
     rviz_config_file = os.path.join(pkg_robot, 'rviz_config', 'nav2_buildingview.rviz') 
