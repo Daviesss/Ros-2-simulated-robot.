@@ -163,4 +163,3 @@ The robot should autonomously navigate toward the target while avoiding obstacle
 ![Robot Navigation Preview](images/Screenshot%202025-11-01%20at%2008.32.36.png)
 [Watch the SLAM Demo](videos/Navigation_illustration.mp4)
 
-# Navigation Demonstration Video
