@@ -118,6 +118,24 @@ This phase aims to align the project more closely with RideScan’s mission of i
 
 ⚙️ ROS 2 Launch System — Modular launch files for simulation, mapping, and navigation modes.
 
+## Robot Architecture : Why Differential Drive
+
+I chose a differential drive mobile robot for this integration for three reasons:
+
+1. **Most common autonomous deployment platform** — differential drive 
+   robots are the dominant form factor in warehouse, logistics, and 
+   industrial environments , exactly where RideScan's risk intelligence 
+   is most valuable.
+
+2. **Clean telemetry profile** — a diff drive robot produces the exact 
+   data RideScan needs ... odometry, velocity, pose estimates from AMCL. 
+   No unnecessary complexity, just meaningful signal.
+
+3. **SLAM and Nav2 compatibility** — differential drive is the reference 
+   platform for ROS 2 navigation. It gave me a stable, well-understood 
+   base to focus on the integration quality rather than fighting the 
+   robot model itself.
+
 
 
 # How to run the project
@@ -162,4 +180,9 @@ The robot should autonomously navigate toward the target while avoiding obstacle
 # Demo Preview
 ![Robot Navigation Preview](images/Screenshot%202025-11-01%20at%2008.32.36.png)
 [Watch the SLAM Demo](videos/Navigation_illustration.mp4)
+
+# Phase 3 implementation
+- RideScan integration
+- Localization uncertainty / reliability metrics
+- Diagnostics and monitoring
 
