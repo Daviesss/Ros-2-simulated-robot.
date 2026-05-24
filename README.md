@@ -1,4 +1,4 @@
-# ROS 2 simulated robot (humble version)
+# Reliability-Aware Autonomous Navigation with RideScan AI Integration API
  A fully simulated autonomous mobile robot built with ROS 2 Humble, Gazebo Sim, Nav2, and SLAM Toolbox.
 This project demonstrates real-time localization, mapping, and autonomous navigation inside a simulated environment using modern ROS 2 robotics tooling. It was developed as part of ongoing autonomous robotics research and is currently being extended for the Integration .
 
