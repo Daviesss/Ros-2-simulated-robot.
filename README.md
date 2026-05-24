@@ -118,7 +118,7 @@ This phase aims to align the project more closely with RideScan’s mission of i
 
 ⚙️ ROS 2 Launch System — Modular launch files for simulation, mapping, and navigation modes.
 
-## Robot Architecture : Why Differential Drive
+## Robot Architecture : Why Differential Drive Robot
 
 I chose a differential drive mobile robot for this integration for three reasons:
 
