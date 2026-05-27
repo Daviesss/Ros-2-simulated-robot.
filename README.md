@@ -118,6 +118,24 @@ This phase aims to align the project more closely with RideScan’s mission of i
 
 ⚙️ ROS 2 Launch System — Modular launch files for simulation, mapping, and navigation modes.
 
+# Robot Architecture: Why a Mobile Robot?
+Mobile robots represent the fastest-growing segment of deployed autonomous systems today. Unlike fixed robotic arms, mobile robots must solve the full autonomy problem localization, mapping, dynamic path planning, and real-time obstacle avoidance all simultaneously. This makes them the ideal platform for validating a reliability-aware navigation framework like RideScan.
+
+Mobile robots are deployed at scale in:
+- Warehouse automation (Amazon Robotics, Fetch Robotics, 6 River Systems)
+- Last-mile indoor delivery (hospitals, hotels, office campuses)
+- Retail and hospitality service robots (BellaBot, Keenon, Pudu)
+- Smart kiosk and commercial environments where autonomous dispensing and navigation intersect
+- Industrial inspection (oil & gas, manufacturing floors)
+
+These environments share a common challenge: robots must operate reliably over long periods, often unsupervised, in dynamic and unpredictable spaces. That is precisely the problem RideScan is built to solve and precisely why a mobile robot is the right integration target.
+# Why Differential Drive Specifically?
+I chose a differential drive mobile robot for this integration for three reasons:
+
+1. Most common autonomous deployment platform — differential drive robots are the dominant form factor in warehouse, logistics, and industrial environments, exactly where RideScan's risk intelligence is most valuable.
+2. Clean telemetry profile — a diff drive robot produces the exact data RideScan needs: odometry, velocity, pose estimates from AMCL. No unnecessary complexity, just meaningful signal.
+3. SLAM and Nav2 compatibility — differential drive is the reference platform for ROS 2 navigation. It gave me a stable, well-understood base to focus on integration quality rather than fighting the robot model itself.
+
 ## Robot Architecture : Why Differential Drive Robot
 
 I chose a differential drive mobile robot for this integration for three reasons:
@@ -158,6 +176,7 @@ I chose a differential drive mobile robot for this integration for three reasons
     cd ros2_ws
     source install/setup.bash
     ros2 launch robot localization.launch.py map:=/home/ubuntu/ros2_ws/src/Ros-2-simulated-robot./maps/building.yaml 
+NOTE: When localizing with the robot , you have to point the map location to that of your system path ... instead of "map:=/home/ubuntu/ros2_ws/src/Ros-2-simulated-robot./maps/building.yaml " it should be " "map:=your_map_file_path"
 # Run the Nav2 stack node 
     ros2 launch robot navtest.launch.py
 # Launching all nodes with a single launch file (includes brick world, localization and Navigation2)
