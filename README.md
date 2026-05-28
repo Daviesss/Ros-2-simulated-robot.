@@ -55,7 +55,7 @@ This allows safe experimentation without requiring physical hardware.
     Autonomous Navigation
         │
         ▼
-   
+    Ridescan Integration/Implementation
 
 
 # Phase 2 Demonstration
