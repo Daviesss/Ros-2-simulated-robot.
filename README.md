@@ -33,7 +33,7 @@ Simulated Sensors
 - Camera frames
 This allows safe experimentation without requiring physical hardware.
 
-# System Architecture
+## System Architecture
     Gazebo Sim
         │
         ▼
@@ -58,7 +58,7 @@ This allows safe experimentation without requiring physical hardware.
     Ridescan Integration/Implementation
 
 
-# Phase 2 Demonstration
+## Phase 2 Demonstration
 The Phase 2 objective focused on autonomous navigation reliability inside simulation.
 Demonstrated Capabilities
 - Robot spawned successfully in Gazebo Sim
@@ -75,7 +75,7 @@ The robot was able to:
 - Plan a valid path
 - Navigate autonomously to the destination
 
-# Why Gazebo Simulation? 
+## Why Gazebo Simulation? 
 Simulation was intentionally chosen because it enables:
 - Rapid iteration
 - Safe robotics testing
@@ -84,7 +84,7 @@ Simulation was intentionally chosen because it enables:
 - Hardware-independent development
 This mirrors real-world robotics development workflows where simulation-first validation is essential before deployment to physical robots.
 
-# Lessons Learned (Phase 2)
+## Lessons Learned (Phase 2)
 Some important engineering lessons learned during development:
 - TF tree consistency is critical for localization stability
 - Sensor frame alignment directly affects navigation accuracy
@@ -120,7 +120,7 @@ This phase aligns the project with RideScan’s mission of improving autonomous 
 
 
 
-# 🦾 Key Features
+## 🦾 Key Features
 
 🗺️ SLAM Integration — Uses slam_toolbox for real-time mapping and localization.
 
@@ -134,7 +134,7 @@ This phase aligns the project with RideScan’s mission of improving autonomous 
 
 ⚙️ ROS 2 Launch System — Modular launch files for simulation, mapping, and navigation modes.
 
-# Robot Architecture: Why a Mobile Robot?
+## Robot Architecture: Why a Mobile Robot?
 Mobile robots represent the fastest-growing segment of deployed autonomous systems today. Unlike fixed robotic arms, mobile robots must solve the full autonomy problem localization, mapping, dynamic path planning, and real-time obstacle avoidance all simultaneously. This makes them the ideal platform for validating a reliability-aware navigation framework like RideScan.
 
 Mobile robots are deployed at scale in:
@@ -145,7 +145,7 @@ Mobile robots are deployed at scale in:
 - Industrial inspection (oil & gas, manufacturing floors)
 
 These environments share a common challenge: robots must operate reliably over long periods, often unsupervised, in dynamic and unpredictable spaces. That is precisely the problem RideScan is built to solve and precisely why a mobile robot is the right integration target.
-# Why Differential Drive Specifically?
+## Why Differential Drive Specifically?
 I chose a differential drive mobile robot for this integration for three reasons:
 
 1. Most common autonomous deployment platform — differential drive robots are the dominant form factor in warehouse, logistics, and industrial environments, exactly where RideScan's risk intelligence is most valuable.
@@ -172,7 +172,7 @@ I chose a differential drive mobile robot for this integration for three reasons
 
 
 
-# How to run the project
+## How to run the project
     mkdir -p ~/ros2_ws
     cd ros2_ws
     mkdir src 
@@ -184,39 +184,39 @@ I chose a differential drive mobile robot for this integration for three reasons
     colcon build --packages-select robot 
     source install/setup.bash
 
-# Spawn the robot into gazebosim world
+## Spawn the robot into gazebosim world
     cd ros2_ws
     source install/setup.bash
     ros2 launch robot gazebo_sim.launch.py
-# Run the localization node 
+## Run the localization node 
     cd ros2_ws
     source install/setup.bash
     ros2 launch robot localization.launch.py map:=/home/ubuntu/ros2_ws/src/Ros-2-simulated-robot./maps/building.yaml 
 NOTE: When localizing with the robot , you have to point the map location to that of your system path ... instead of "map:=/home/ubuntu/ros2_ws/src/Ros-2-simulated-robot./maps/building.yaml " it should be " "map:=your_map_file_path"
-# Run the Nav2 stack node 
+## Run the Nav2 stack node 
     ros2 launch robot navtest.launch.py
-# Launching all nodes with a single launch file (includes brick world, localization and Navigation2)
+## Launching all nodes with a single launch file (includes brick world, localization and Navigation2)
     ros2 launch robot nav2_bringup.launch.py 
 Includes:
 - Gazebo world
 - Robot spawn
 - Localization
 - Navigation2 stack
-# Note:
+## Note:
 Make sure you set your 2D pose Estimate to localize your robot , then when that is done you give a goal to your robot with the 2D Goal Pose. You should see the robot navigate to the end goal , like the video below.
 
-# Navigation Instructions
+## Navigation Instructions
 1. Open RViz2
 2. Use the 2D Pose Estimate tool to localize the robot
 3. Use the 2D Goal Pose tool to send a navigation goal
 4. Observe autonomous path planning and navigation
 The robot should autonomously navigate toward the target while avoiding obstacles.
 
-# Demo Preview
+## Demo Preview
 ![Robot Navigation Preview](images/Screenshot%202025-11-01%20at%2008.32.36.png)
 [Watch the SLAM Demo](videos/Navigation_illustration.mp4)
 
-# Phase 3 implementation
+## Phase 3 implementation
 - RideScan integration
 - Localization uncertainty / reliability metrics
 - Diagnostics and monitoring
