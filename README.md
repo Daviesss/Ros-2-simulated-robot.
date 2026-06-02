@@ -92,16 +92,32 @@ Some important engineering lessons learned during development:
 - Launch modularity simplifies debugging significantly
 - Simulation-first testing accelerates robotics development
 
-# Phase 3 (Integration Direction)
-The next phase of the project will focus on reliability-aware autonomous navigation and RideScan integration concepts.
-Planned areas include:
+## Phase 3: RideScan ROS 2 Safety Integration
+
+The next phase focuses on turning robot telemetry into reliability-aware navigation behavior through RideScan. The goal is to connect ROS 2/Nav2 data streams to RideScan’s risk intelligence and feed the resulting safety signal back into the robot.
+
+This phase introduces a closed-loop safety architecture:
+
+1. The robot navigates normally using Nav2.
+2. A RideScan bridge node streams telemetry such as odometry, AMCL pose covariance, velocity commands, laser scan summaries, costmap statistics, diagnostics, and Nav2 lifecycle events.
+3. RideScan analyzes the telemetry and returns a mission risk score with anomaly details.
+4. A ROS 2 diagnostics node publishes the returned risk score on `/ridescan/risk_score` and anomaly details on `/ridescan/diagnostics`.
+5. A safety node monitors the risk score and automatically cancels active Nav2 goals and publishes zero velocity when risk exceeds the configured safety threshold.
+
+Planned reliability signals include:
+
 - Localization uncertainty monitoring
 - Navigation health metrics
-- Failure-state detection
+- Sensor dropout detection
+- Stuck-robot or motion mismatch detection
+- Costmap and obstacle-risk analysis
+- Nav2 lifecycle and failure-state detection
 - Robot reliability analytics
 - Runtime diagnostics
 - Autonomous recovery evaluation
-This phase aims to align the project more closely with RideScan’s mission of improving autonomous robot reliability and operational visibility.
+
+This phase aligns the project with RideScan’s mission of improving autonomous robot reliability and operational visibility. Instead of only observing failures after they occur, the system aims to detect elevated risk during navigation and trigger a safe robot-side response before the mission becomes unsafe.
+
 
 
 # 🦾 Key Features
