@@ -146,7 +146,7 @@ baseline across all 15 calibration instances.
 Warehouse perimeter inspection is one of the highest-frequency autonomous
 robot deployments in operation today. In real-world facilities, robots
 patrol boundaries, monitor access points, detect environmental anomalies,
-verify asset placement, and flag unauthorized activity — all without
+verify asset placement, and flag unauthorized activity all without
 human supervision, across multiple shifts, every single day.
 
 The scale of this problem is significant:
