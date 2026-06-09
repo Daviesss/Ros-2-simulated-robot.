@@ -136,7 +136,7 @@ The mission is executed entirely autonomously via the `mission_runner`
 node, which sends each waypoint as a Nav2 `NavigateToPose` action goal,
 waits for confirmed arrival, then proceeds to the next. No manual
 intervention is required between waypoints. Each run is identical in
-route, speed, and behavior — producing a clean, repeatable telemetry
+route, speed, and behavior producing a clean, repeatable telemetry
 baseline across all 15 calibration instances.
 
 ---
