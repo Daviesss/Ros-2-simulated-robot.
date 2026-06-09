@@ -75,6 +75,141 @@ The robot was able to:
 - Plan a valid path
 - Navigate autonomously to the destination
 
+### Mission Waypoints
+
+The robot executes a fixed, repeatable 5-waypoint perimeter loop:
+
+| Waypoint | X | Y | Yaw | Description |
+|----------|-----|-----|------|-------------|
+| 1 | 1.0 | 0.0 | 0° | Dock exit |
+| 2 | 1.0 | 2.5 | 90° | Corner A |
+| 3 | -1.0 | 2.5 | 180° | Corner B |
+| 4 | -1.0 | 0.0 | 270° | Corner C |
+| 5 | 0.0 | 0.0 | 0° | Return to dock |
+
+- A fixed, repeatable path (same start, same waypoints, same end)
+- Simple enough to run cleanly 15 times without failure
+- Mappable to a real-world commercial use case for the briefing
+
+### Mission: Warehouse Perimeter Inspection
+
+The robot executes a fully autonomous warehouse perimeter inspection loop.
+Starting from a fixed dock position, The robot navigates sequentially through
+5 predefined waypoints that trace the boundary of a simulated warehouse
+environment, then returns to its origin.
+
+**Real-World Commercial Use Case:**
+
+Warehouse perimeter inspection is one of the highest-frequency autonomous
+robot deployments in operation today. Robots patrol facility boundaries,
+monitor access points, detect environmental anomalies, and verify asset
+placement, all without human supervision.
+
+Operators need confidence that each patrol run was executed correctly and
+that the robot's health is not degrading over time. A single missed anomaly
+..a motor beginning to drag, localization drift accumulating across runs,
+a wheel slipping on a wet floor can escalate from a minor deviation into
+a mission failure or hardware loss event.
+
+This is precisely the problem RideScan is built to solve. By monitoring
+each run against a learned behavioral baseline, RideScan surfaces elevated
+risk before the mission becomes unsafe turning reactive failure response
+into proactive reliability management.
+
+Real-world deployments this maps to:
+- Warehouse automation (Amazon Robotics, Fetch Robotics, 6 River Systems)
+- Facility security and access point monitoring
+- Industrial inspection (oil & gas, manufacturing floors)
+- Last-mile indoor delivery (hospitals, hotels, office campuses)
+
+## Mission Briefing
+
+### What is the Mission?
+
+The mission is a **Warehouse Perimeter Inspection** executed by Davie,
+a simulated differential-drive mobile robot. Starting from a fixed dock
+position, Davie navigates autonomously through 5 predefined waypoints
+that trace the boundary of a simulated warehouse environment, then
+returns to its origin.
+
+The mission is executed entirely autonomously via the `mission_runner`
+node, which sends each waypoint as a Nav2 `NavigateToPose` action goal,
+waits for confirmed arrival, then proceeds to the next. No manual
+intervention is required between waypoints. Each run is identical in
+route, speed, and behavior — producing a clean, repeatable telemetry
+baseline across all 15 calibration instances.
+
+---
+
+### Real-World Commercial Use Case
+
+Warehouse perimeter inspection is one of the highest-frequency autonomous
+robot deployments in operation today. In real-world facilities, robots
+patrol boundaries, monitor access points, detect environmental anomalies,
+verify asset placement, and flag unauthorized activity — all without
+human supervision, across multiple shifts, every single day.
+
+The scale of this problem is significant:
+- A single warehouse may run 50–200 inspection loops per day
+- Robots operate unsupervised for hours at a time
+- Hardware degradation is gradual and often invisible until failure
+- A single missed anomaly can escalate into a mission failure,
+  hardware loss, or safety incident
+
+Real-world deployments this mission maps directly to:
+
+| Industry | Application |
+|----------|-------------|
+| Warehouse automation | Amazon Robotics, Fetch Robotics, 6 River Systems |
+| Facility security | Access point monitoring, perimeter patrol |
+| Industrial inspection | Oil & gas plants, manufacturing floors |
+| Healthcare | Hospital corridor patrol, asset tracking |
+| Hospitality | Hotel and office campus delivery and monitoring |
+
+These environments share a common challenge: robots must operate
+reliably over long periods, often unsupervised, in dynamic and
+unpredictable spaces. Operators need confidence that every run was
+completed correctly and that the robot's health is not silently
+degrading between missions.
+
+---
+
+### How RideScan Monitors This Mission
+
+RideScan acts as an independent safety and reliability layer  a
+behavioral health monitor that learns what a normal, healthy inspection
+run looks like and flags any deviation as a quantified risk signal.
+
+**The ROS 2 integration works as follows:**
+
+**Step 1  Telemetry Collection (Bridge Node)**
+
+During every mission run, the `ridescan_bridge_node` collects
+timestamped telemetry from three ROS 2 topics:
+
+| Signal | Topic | What It Captures |
+|--------|-------|-----------------|
+| Odometry | `/odom` | Position, velocity, heading per timestep |
+| Laser scan | `/scan` | Obstacle distances, environment geometry |
+| Velocity commands | `/cmd_vel` | Motor commands, speed profile per segment |
+
+This telemetry is batched into a CSV file  one file per mission
+instance .
+
+**Step 2 — Calibration (Learning Normal Behavior)**
+
+15 clean, sequential runs of the identical mission are collected under
+consistent conditions. RideScan's `calibrate_model()` processes these
+15 files to learn the robot's normal behavioral envelope:
+- Expected velocity profile between each waypoint
+- Typical obstacle distances along the route
+- Normal odometry progression and heading changes
+- Baseline motor command patterns
+
+This is what "healthy" looks like for this specific robot on this
+specific mission.
+
+
 ## Why Gazebo Simulation? 
 Simulation was intentionally chosen because it enables:
 - Rapid iteration
@@ -92,31 +227,6 @@ Some important engineering lessons learned during development:
 - Launch modularity simplifies debugging significantly
 - Simulation-first testing accelerates robotics development
 
-## Phase 3: RideScan ROS 2 Safety Integration
-
-The next phase focuses on turning robot telemetry into reliability-aware navigation behavior through RideScan. The goal is to connect ROS 2/Nav2 data streams to RideScan’s risk intelligence and feed the resulting safety signal back into the robot.
-
-This phase introduces a closed-loop safety architecture:
-
-1. The robot navigates normally using Nav2.
-2. A RideScan bridge node streams telemetry such as odometry, AMCL pose covariance, velocity commands, laser scan summaries, costmap statistics, diagnostics, and Nav2 lifecycle events.
-3. RideScan analyzes the telemetry and returns a mission risk score with anomaly details.
-4. A ROS 2 diagnostics node publishes the returned risk score on `/ridescan/risk_score` and anomaly details on `/ridescan/diagnostics`.
-5. A safety node monitors the risk score and automatically cancels active Nav2 goals and publishes zero velocity when risk exceeds the configured safety threshold.
-
-Planned reliability signals include:
-
-- Localization uncertainty monitoring
-- Navigation health metrics
-- Sensor dropout detection
-- Stuck-robot or motion mismatch detection
-- Costmap and obstacle-risk analysis
-- Nav2 lifecycle and failure-state detection
-- Robot reliability analytics
-- Runtime diagnostics
-- Autonomous recovery evaluation
-
-This phase aligns the project with RideScan’s mission of improving autonomous robot reliability and operational visibility. Instead of only observing failures after they occur, the system aims to detect elevated risk during navigation and trigger a safe robot-side response before the mission becomes unsafe.
 
 
 
