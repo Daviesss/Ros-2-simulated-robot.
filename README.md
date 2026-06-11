@@ -327,3 +327,31 @@ The robot should autonomously navigate toward the target while avoiding obstacle
 [Watch the SLAM Demo](videos/Navigation_illustration.mp4)
 
 
+## Calibration Baseline Dataset
+
+The calibration dataset consists of exactly **15 CSV files**, each
+representing one complete, uninterrupted execution of the warehouse
+perimeter inspection mission.
+
+### What constitutes one clean run
+
+- Davie successfully navigates all 5 waypoints without aborting
+- The bridge node is active for the full duration of the run
+- No unexpected obstacles or environment changes during the run
+- One CSV file is written per run on bridge shutdown
+
+---
+
+## Repository Information
+
+The complete RideScan integration implementation used for this mission is
+available in the following repository:
+
+**davie-ridescan-integration:**  
+https://github.com/Daviesss/davie-ridescan-integration
+
+This repository contains the production-grade ROS 2 RideScan integration,
+including the telemetry bridge, mission execution nodes, CSV generation,
+mission instance uploads, and the autonomous warehouse perimeter inspection
+workflow used to generate the 15-run calibration baseline dataset described
+in this document.
