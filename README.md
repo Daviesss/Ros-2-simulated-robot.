@@ -1,4 +1,20 @@
 # Reliability-Aware Autonomous Navigation with RideScan AI Integration API
+🚨 RideScan Integration Repository
+The complete RideScan Stage 2 integration implementation used for this submission is available here:
+
+davie-ridescan-integration
+https://github.com/Daviesss/davie-ridescan-integration
+
+This repository contains the production-grade ROS 2 RideScan integration, including:
+- ridescan_bridge_node telemetry extraction layer
+- Mission execution nodes
+- CSV mission-instance generation
+- RideScan mission uploads
+- 15-run calibration baseline workflow
+- Warehouse perimeter inspection implementation
+- The complete integration used to generate the Stage 2 submission dataset
+
+
  A fully simulated autonomous mobile robot built with ROS 2 Humble, Gazebo Sim, Nav2, and SLAM Toolbox.
 This project demonstrates real-time localization, mapping, and autonomous navigation inside a simulated environment using modern ROS 2 robotics tooling. It was developed as part of ongoing autonomous robotics research and is currently being extended for the Ride Scan API Integration .
 
@@ -325,6 +341,8 @@ The robot should autonomously navigate toward the target while avoiding obstacle
 ## Demo Preview
 ![Robot Navigation Preview](images/Screenshot%202025-11-01%20at%2008.32.36.png)
 [Watch the SLAM Demo](videos/Navigation_illustration.mp4)
+
+Video file: [Watch the Robot Navigating/Demonstration video](c)
 
 
 ## Calibration Baseline Dataset
