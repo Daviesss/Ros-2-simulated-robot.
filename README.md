@@ -1,4 +1,4 @@
-# Reliability-Aware Autonomous Navigation with RideScan AI Integration API
+# Reliability-Aware Warehouse Inspection with RideScan API Integration
 🚨 RideScan Integration Repository
 The complete RideScan Stage 2 integration implementation used for this submission is available here:
 
